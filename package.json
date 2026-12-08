@@ -3,17 +3,47 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "agent:bundle": "node scripts/build-agent-bundle.mjs",
+    "predev": "node scripts/build-agent-bundle.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/build-agent-bundle.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "node scripts/build-agent-bundle.mjs && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "postinstall": "node scripts/copy-vendor.mjs && node scripts/build-agent-bundle.mjs",
+    "admin:create": "node --no-warnings --env-file-if-exists=.env.local scripts/create-admin.mjs"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "^1.2.2",
+    "@neslinesli93/qpdf-wasm": "^0.3.1",
+    "@radix-ui/react-dialog": "^1.3.1",
+    "@radix-ui/react-slot": "^1.5.0",
+    "@radix-ui/react-tooltip": "^1.4.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "fflate": "^0.8.3",
+    "framer-motion": "^14.9.1",
+    "geist": "^1.9.1",
+    "jose": "^6.2.15",
+    "lucide-react": "^1.69.0",
+    "mongodb": "^7.9.0",
     "next": "16.4.5",
+    "next-themes": "^0.4.6",
+    "onnxruntime-web": "^1.31.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.0",
+    "zustand": "^5.0.16"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.0",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -21,7 +51,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.0"
   },
   "packageManager": "pnpm@11.21.0"
 }

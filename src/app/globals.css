@@ -1,26 +1,165 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * "Lilac and lime": a soft lilac page, white cards, an ink-dark navigation rail and a lime
+ * highlight. Lime is only ever a fill behind dark text, never text itself — `accent-strong`
+ * is the readable olive used for accent-coloured text, focus rings and selected borders.
+ * Still tuned for long working days and older eyes: helper text at 7:1+ contrast on every
+ * surface, card edges you can see, and input outlines at 3:1+.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: oklch(0.963 0.018 292);
+  --surface: oklch(0.995 0.003 292);
+  --subtle: oklch(0.938 0.022 292);
+  --foreground: oklch(0.2 0.022 290);
+  --muted-foreground: oklch(0.44 0.022 290);
+  --border: oklch(0.885 0.018 292);
+  --border-strong: oklch(0.62 0.025 292);
+  --accent: oklch(0.9 0.18 118);
+  --accent-hover: oklch(0.855 0.175 118);
+  --accent-foreground: oklch(0.21 0.035 122);
+  --accent-soft: oklch(0.955 0.06 118);
+  --accent-strong: oklch(0.42 0.105 122);
+  /* Decorative only, never for text. */
+  --brass: oklch(0.62 0.19 295);
+  --danger: oklch(0.49 0.19 25);
+  --success: oklch(0.46 0.12 150);
+  --warning: oklch(0.52 0.13 70);
+  --shadow-card: 0 1px 2px oklch(0.2 0.03 290 / 0.05), 0 6px 20px -8px oklch(0.2 0.03 290 / 0.12);
+
+  /* The navigation rail stays ink-dark in both themes, as in the reference. */
+  --sidebar: oklch(0.195 0.018 292);
+  --sidebar-foreground: oklch(0.96 0.008 292);
+  --sidebar-muted: oklch(0.74 0.02 292);
+  --sidebar-border: oklch(0.3 0.018 292);
+}
+
+/* Deep violet-charcoal rather than black, with light text, so nothing glows or smears. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: oklch(0.195 0.018 292);
+  --surface: oklch(0.242 0.02 292);
+  --subtle: oklch(0.295 0.022 292);
+  --foreground: oklch(0.95 0.01 292);
+  --muted-foreground: oklch(0.81 0.015 292);
+  --border: oklch(0.355 0.02 292);
+  --border-strong: oklch(0.58 0.022 292);
+  --accent: oklch(0.88 0.17 118);
+  --accent-hover: oklch(0.93 0.16 118);
+  --accent-foreground: oklch(0.2 0.035 122);
+  --accent-soft: oklch(0.34 0.07 120);
+  --accent-strong: oklch(0.9 0.16 118);
+  --brass: oklch(0.72 0.17 295);
+  --danger: oklch(0.78 0.15 25);
+  --success: oklch(0.8 0.13 155);
+  --warning: oklch(0.82 0.14 80);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.3), 0 6px 20px -8px oklch(0 0 0 / 0.5);
+
+  --sidebar: oklch(0.165 0.018 292);
+  --sidebar-foreground: oklch(0.96 0.008 292);
+  --sidebar-muted: oklch(0.74 0.02 292);
+  --sidebar-border: oklch(0.28 0.018 292);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
   --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-strong: var(--accent-strong);
+  --color-brass: var(--brass);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-border: var(--sidebar-border);
+  /*
+   * Softer corners than Tailwind's defaults, so cards and controls read as one rounded family:
+   * `lg` carries inputs and small panels, `xl` carries cards, dropzones and dialogs.
+   */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2rem;
+
+  /* One step larger than Tailwind's 12px/14px defaults for comfortable reading. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: calc(1.125 / 0.8125);
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: calc(1.375 / 0.9375);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --shadow-card: var(--shadow-card);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * Frosted panels that float over content: the header, sticky action bars and overlays.
+ * The tint stays high so text keeps its contrast, and anyone who has asked their system for
+ * less transparency gets a solid surface instead.
+ */
+@utility glass {
+  background: color-mix(in oklab, var(--surface) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+@utility glass-dim {
+  background: color-mix(in oklab, var(--foreground) 45%, transparent);
+  backdrop-filter: blur(6px) saturate(120%);
+  -webkit-backdrop-filter: blur(6px) saturate(120%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .glass-dim {
+    background: color-mix(in oklab, var(--foreground) 70%, transparent);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  /* Page titles in a serif; everything else stays in the plain sans for easy scanning. */
+  h1,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  /* In a layer so utilities such as outline-none can override it. */
+  :focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+  }
 }

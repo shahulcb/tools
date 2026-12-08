@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Printdesk
 
-## Getting Started
+Browser-based ID card, photo and PDF tools for print shops and service centres. "Printdesk" is a placeholder name, set in `src/config/brand.ts`.
 
-First, run the development server:
+Files are processed on the user's device. The app has no database, no file storage and no analytics.
+
+## Setup
+
+Requires Node 24 or newer and pnpm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | Purpose |
+|---|---|
+| `pnpm build` | Production build |
+| `pnpm lint` | ESLint |
+| `pnpm typecheck` | TypeScript, strict mode |
+| `pnpm test` | Unit tests (Vitest) |
+| `pnpm test:e2e` | End-to-end tests (Playwright). Run `pnpm build` first. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things live
 
-## Learn More
+| Path | Contents |
+|---|---|
+| `src/config/tools.ts` | The tool list. The dashboard, sidebar and command palette all read from it. |
+| `src/components/shell/` | Sidebar, top bar, command palette |
+| `src/components/tool/` | Shared Upload → Adjust → Export layout and dropzone |
+| `src/components/ui/` | Base components in the shadcn/ui style |
+| `src/lib/files/` | File validation by content (magic bytes) |
+| `src/app/globals.css` | Colour tokens for light and dark themes |
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy to Vercel as a standard Next.js app. There are no services to run alongside it.

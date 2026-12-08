@@ -1,0 +1,92 @@
+/**
+ * The forms Akshaya counters hand out, taken from the ACE app's web forms list.
+ *
+ * `title` is as the source list shows it, which cuts titles at 25 characters — several are
+ * therefore clipped (CHARACTER CERTIFICATE FOR…). `description` is the full text.
+ * `file` is the name of the file under public/forms, and is unset until the file is added.
+ */
+export interface ApplicationForm {
+  id: number;
+  title: string;
+  description: string;
+  format: "pdf" | "docx";
+  file?: string;
+}
+
+export const FORMS: ApplicationForm[] = [
+  { id: 83, title: "THANATH HOUSING SCHEME", format: "pdf", description: "പട്ടികജാതി വിഭാഗക്കാർക്കുള്ള തനത് ഭവന നിർമ്മാണ പദ്ധതി അപേക്ഷാ ഫോം" },
+  { id: 82, title: "THANATH HOUSING SCHEME", format: "pdf", description: "പട്ടികജാതി വിഭാഗക്കാർക്കുള്ള തനത് ഭവന നിർമ്മാണ പദ്ധതി അപേക്ഷാ ഫോം" },
+  { id: 81, title: "VEHICLE KYC RENEWAL ANNEX", format: "pdf", description: "വാഹനങ്ങളുടെ കെ.വൈ.സി പുതുക്കുന്നതിനുള്ള മാർഗ്ഗരേഖയും ഫോമുകളും" },
+  { id: 80, title: "CHARACTER CERTIFICATE FOR", format: "pdf", description: "ആർമി റിക്രറ്റ്‌മെന്റിനുള്ള കാരക്ടർ സർട്ടിഫിക്കറ്റ് ഫോം" },
+  { id: 79, title: "NON-MARRIAGE CERTIFICATE", format: "pdf", description: "ആർമി റിക്രറ്റ്‌മെന്റിനുള്ള കല്യാണം കഴിച്ചിട്ടില്ല എന്ന് തെളിയിക്കുന്നതിനുള്ള ഫോം" },
+  { id: 78, title: "KSEB OWNERSHIP TRANSFER", format: "pdf", description: "കെ.എസ്.ഇ.ബി കണക്ഷന്റെ ഉടമസ്ഥാവകാശം മാറ്റുന്നതിനുള്ള അപേക്ഷാ ഫോം" },
+  { id: 77, title: "SAFE HOUSE RENOVATION APP", format: "pdf", description: "പട്ടികജാതി വിഭാഗങ്ങൾക്ക് ഭവന നവീകരണത്തിന് 2 ലക്ഷം വരെ ധനസഹായം ലഭിക്കുന്ന സേഫ് പദ്ധതി അപേക്ഷാ ഫോം" },
+  { id: 76, title: "PCB AFFIDAVIT", format: "pdf", description: "പൊലൂഷൻ കൺട്രോൾ ബോർഡിൽ സമർപ്പിക്കേണ്ട സത്യവാങ്മൂലം" },
+  { id: 75, title: "PADANA MURI APPLICATION F", format: "pdf", description: "പട്ടികജാതി വിഭാഗം വിദ്യാർഥികൾക്ക് പഠനമുറി നിർമിക്കുന്നതിന് രണ്ടുലക്ഷം രൂപ അനുവദിക്കുന്ന പദ്ധതിയിലേക്ക് അപേക്ഷ ഫോം" },
+  { id: 74, title: "MARGA DHEEPAM SCHOLARSHIP", format: "pdf", description: "ഒന്നാം ക്ലാസ് മുതൽ എട്ടാം ക്ലാസ് വരെയുള്ള ന്യൂനപക്ഷ വിഭാഗങ്ങളിലെ വിദ്യാർത്ഥികൾക്ക് മാര്‍ഗദീപം സ്കോളര്‍ഷിപ്പ്‌ ലഭിക്കാന്‍ സ്കൂളുകളില്‍ നല്‍കേണ്ട അപേക്ഷാ ഫോറം" },
+  { id: 73, title: "PLUS ONE IMPROVEMENT APPL", format: "pdf", description: "PLUS ONE IMPROVEMENT EXAM APPLICATION" },
+  { id: 72, title: "ASWASA KIRANAM APPLICATIO", format: "pdf", description: "ആശ്വാസികരണം പുതിയ അപേക്ഷഫോം" },
+  { id: 71, title: "AVAKASHA POKKU VARAVU", format: "pdf", description: "അവകാശ പോക്കുവരവിനുള്ള അപേക്ഷ ഫോം" },
+  { id: 70, title: "KEDAVILAKKU SCHOLARSHIP F", format: "pdf", description: "കെടാവിളക്ക് സ്‌കോളർഷിപ്പ് അപേക്ഷ ഫോം" },
+  { id: 69, title: "IMBICHI BAVA HOUSE RENOVA", format: "pdf", description: "ഇമ്പിച്ചി ബാവ ഭവന പുനരുദ്ധാരണ പദ്ധതിയിലേക്ക് അപേക്ഷിക്കുന്നതിനുള്ള അപേക്ഷ ഫോം" },
+  { id: 68, title: "One and the Same", format: "pdf", description: "ഗസറ്റ് ഓഫീസർ അറ്റസ്റ്റ് ചെയ്ത് നൽകേണ്ട വൺ ആൻഡ് സെയിം സർട്ടിഫിക്കറ്റ് ഫോർമാറ്റ്" },
+  { id: 67, title: "PMNRF FORM", format: "pdf", description: "പ്രധാന മന്ത്രിയുടെ ദുരിതാശ്വാസ നിധിയിൽ നിന്നും ധന സഹായം ലാഭക്കുന്നതിനുള്ള അപേക്ഷ ഫോം" },
+  { id: 66, title: "CMDRF FORM", format: "pdf", description: "CMDRF Application form" },
+  { id: 65, title: "SSLC SAY APPLICATION", format: "pdf", description: "SSLC പരീക്ഷയിൽ ഉന്നത വിദ്യാഭ്യാസത്തിന് അർഹത നേടാത്തവർക്ക് പരീക്ഷ വീണ്ടും എഴുതാനുള്ള അപേക്ഷ ഫോം" },
+  { id: 64, title: "STUDY KIT FORM", format: "pdf", description: "മോട്ടോർ തൊഴിലാളി ക്ഷേമനിധി അംഗങ്ങളുടെ മക്കൾക്ക് പഠന കിറ്റിന് വേണ്ടിയുള്ള ഫോറം" },
+  { id: 63, title: "NORKA PENSION LIFE CERTIF", format: "pdf", description: "പ്രവാസി ക്ഷേമനിധി പെൻഷൻ ഗുണഭോക്താക്കൾ സമർപ്പിക്കേണ്ട ലൈഫ് സർട്ടിഫിക്കറ്റ്" },
+  { id: 62, title: "NORKA PENSION LIFE CERTIF", format: "pdf", description: "പ്രവാസി ക്ഷേമനിധി പെൻഷൻ ഗുണഭോക്താക്കൾ സമർപ്പിക്കേണ്ട ലൈഫ് സർട്ടിഫിക്കറ്റ്" },
+  { id: 61, title: "AGE CERTIFICATE FOR PERSO", format: "pdf", description: "പ്രായം തെളിയിക്കുന്നതിന് മറ്റ് രേഖകൾ ഇല്ലാത്ത വ്യക്തികൾക്ക് ചില അപേക്ഷകളുടെ കൂടെ പ്രായം തെളിയിക്കുന്ന രേഖയായി സമർപ്പിക്കാൻ പറ്റുന്ന മെഡിക്കൽ സർട്ടിഫിക്കറ്റ് ഫോം, രജിസ്‌ട്രേഡ് മെഡിക്കൽ പ്രാക്ടീഷണർ അറ്റസ്റ്റ് ചെയ്യേണ്ടതാണ്" },
+  { id: 60, title: "STHREE SURAKSHA AGE CERTI", format: "pdf", description: "സ്ത്രീസുരക്ഷാ പദ്ധതിയിൽ ജനന തിയ്യതി തെളിയിക്കുന്ന രേഖയായി ഡോക്ടർ നൽകുന്ന സർട്ടിഫിക്കറ്റിനോടൊപ്പം സമർപ്പിക്കേണ്ട സത്യവാങ്മൂലം" },
+  { id: 59, title: "NON-REMARRIAGE CERTIFICAT", format: "pdf", description: "വിധവ പെൻഷൻ, 50 വയസ് കഴിഞ്ഞ അവിവാഹിത പെൻഷൻ എന്നിവ വാങ്ങി വരുന്ന 60 വയസ് പൂർത്തിയാകാത്തവർ പഞ്ചായത്തിൽ/മുനിസിപ്പാലിറ്റിയിൽ സമർപ്പിക്കേണ്ട സർട്ടിഫിക്കറ്റ്" },
+  { id: 58, title: "PET SHIP REGISTRATION FOR", format: "pdf", description: "പെറ്റ് ഷോപ്പുകൾക്ക് മൃഗസംരക്ഷണ വകുപ്പ് നൽകുന്ന രെജിസ്ട്രേഷൻ സർട്ടിഫിക്കറ്റിന്/ലൈസൻസിന് വേണ്ടിയുള്ള അപേക്ഷ ഫോം" },
+  { id: 57, title: "DOG BREEDER REGISTRATION", format: "pdf", description: "ഡോഗ് ബ്രീഡർമാർക്ക് മൃഗസംരക്ഷണ വകുപ്പ് നൽകുന്ന രെജിസ്ട്രേഷൻ സർട്ടിഫിക്കറ്റിന് വേണ്ടിയുള്ള അപേക്ഷ ഫോം" },
+  { id: 56, title: "AADHAAR GAZETTED FORM", format: "pdf", description: "ആധാർ എൻറോൾമെന്റിൽ അഡ്രസ്സ് പ്രൂഫ് ആയി ഉപയോഗിക്കാവുന്ന സ്റ്റാൻഡേർഡ് ഫോർമാറ്റ് എഡിറ്റ് ചെയ്യാവുന്ന ഫയൽ" },
+  { id: 53, title: "MANDAHASAM MEDICAL CERTIF", format: "pdf", description: "മന്ദഹാസം പദ്ധതിക്ക് വേണ്ടിയുള്ള മെഡിക്കൽ സർട്ടിഫിക്കറ്റ്" },
+  { id: 52, title: "BHINNASHESHI SMARTPHONE S", format: "pdf", description: "സംസാര - ശ്രവണ പരിമിതർക്ക് പഞ്ചായത്ത്/മുനിസിപ്പാലിറ്റി/കോര്‍പ്പറേഷന്‍ സെക്രട്ടറി നൽകേണ്ട 8 വര്‍ഷത്തിനുള്ളില്‍ സ്മാര്‍ട്ട്‌ ഫോണ്‍ അപേക്ഷിക്കുന്ന വ്യക്തിക്ക് നല്‍കിയിട്ടില്ല എന്ന് തെളിയിക്കുന്ന സാക്ഷ്യ പത്രം" },
+  { id: 51, title: "BHINNASHESHI SMARTPHONE S", format: "pdf", description: "കാഴ്ച പരിമിതർക്ക് പഞ്ചായത്ത്/മുനിസിപ്പാലിറ്റി/കോര്‍പ്പറേഷന്‍ സെക്രട്ടറി നൽകേണ്ട 8 വര്‍ഷത്തിനുള്ളില്‍ സ്മാര്‍ട്ട്‌ ഫോണ്‍ അപേക്ഷിക്കുന്ന വ്യക്തിക്ക് നല്‍കിയിട്ടില്ല എന്ന് തെളിയിക്കുന്ന സാക്ഷ്യ പത്രം" },
+  { id: 50, title: "MANGALYA SAMUNNATHI", format: "pdf", description: "മംഗല്യ സമുന്നത സ്കീമിലേക്ക് അപേക്ഷ സമർപ്പിക്കാനുള്ള അപേക്ഷ ഫോറം" },
+  { id: 49, title: "SNEHAPOORVAM SCHOLARSHIP", format: "pdf", description: "മാതാപിതാക്കൾ രണ്ടുപേരും അല്ലെങ്കിൽ ഒരാൾ മരണപ്പെട്ട് സാമ്പത്തിക പരാധീനത അനുഭവിക്കുന്ന കുടുംബങ്ങളിലെ കുട്ടികൾക്ക് സ്വഭവനങ്ങളിൽ/ബന്ധുഭവനങ്ങളിൽ താമസിച്ച് പഠിക്കുന്നതിന് പ്രതിമാസം ധനസഹായം നൽകുന്ന പദ്ധതിയായ സ്നേഹപൂർവ്വം സ്‌കോളർഷിപ്പിനുള്ള അപേക്ഷാ ഫോറം" },
+  { id: 47, title: "KSRTC CANCER PATIENT MEDI", format: "pdf", description: "ക്യാൻസർ രോഗികൾക്ക് KSRTC ബസ്സിൽ യാത്ര ചെയ്യുന്നതിനുള്ള ഫ്രീ പാസ്സിന് അപേക്ഷിക്കാൻ ആവശ്യമായ മെഡിക്കൽ സർട്ടിഫിക്കറ്റ്" },
+  { id: 45, title: "BPL MERIT SCHOLARSHIP FOR", format: "pdf", description: "പ്ലസ് വൺ വിദ്യാർത്ഥികൾക്കുള്ള ബിപിഎൽ മെറിറ്റ് സ്കോളർഷിപ്പ് അപേക്ഷ ഫോറം" },
+  { id: 44, title: "MEDICAL FITNESS FOR FOOD", format: "pdf", description: "ഫുഡ് സേഫ്റ്റി രജിസ്ട്രേഷന് ആവശ്യമായ മെഡിക്കൽ സർട്ടിഫിക്കറ്റ്" },
+  { id: 43, title: "FOOD HOLDERS MEDICAL CERT", format: "pdf", description: "ഭക്ഷണം നിർമിക്കുകയും കൈകാര്യം ചെയ്യുകയും ചെയ്യുന്ന തൊഴിലാളികൾക്ക് വേണ്ടിയുള്ള മെഡിക്കൽ സർട്ടിഫിക്കറ്റ്. മുനിസിപ്പൽ ലൈസൻസിനും മറ്റും ഇത് ആവശ്യമാണ്" },
+  { id: 42, title: "SAMUNNATHI E YATHRA", format: "pdf", description: "സംസ്ഥാനത്തെ മുന്നോക്ക സമുദായങ്ങളിലെ സാമ്പത്തികമായി പിന്നോക്കം നിൽക്കുന്ന സ്ത്രീകൾക്ക് തൊഴിൽ ആവശ്യത്തിനായി ഇലക്ട്രിക് ഓട്ടോ വാങ്ങുന്നതിനുള്ള മൂലധന സബ്‌സിഡി ലഭിക്കുന്നത്തിനുള്ള അപേക്ഷ ഫോറം" },
+  { id: 41, title: "BHAVANA SAMUNNATHI FORM", format: "pdf", description: "മുന്നാക്ക സമുദായ ക്ഷേമ കോർപ്പറേഷന്റെ ഭവന പുനരുദ്ധാരണ പദ്ധതിയായ ഭവന സമുന്നതിയിലേക്ക് അപേക്ഷിക്കുന്നതിനുള്ള ഫോം" },
+  { id: 40, title: "MARRIAGE DECLARATION FROM", format: "pdf", description: "വീടുകളിലും മറ്റും വച്ച് നടക്കുന്ന വിവാഹ ചടങ്ങുകൾ രജിസ്റ്റർ ചെയ്യുമ്പോൾ സപ്പോർട്ടിങ് ഡോക്യുമെന്റ് ആയി ആവശ്യമായി വരുന്ന ഫോം 2 മാതൃക" },
+  { id: 39, title: "MICHA BHOOMI APPLICATION", format: "pdf", description: "മിച്ചഭൂമി ലഭിക്കുന്നതിനുള്ള അപേക്ഷ ഫോറം" },
+  { id: 38, title: "CANCER AND TB MEDICAL CER", format: "pdf", description: "കാൻസർ/ക്ഷയ രോഗികൾക്കുള്ള മെഡിക്കൽ സർട്ടിഫിക്കറ്റ്" },
+  { id: 37, title: "CANCER TREATMENT ASSISTAN", format: "pdf", description: "ക്യാൻസർ രോഗികൾക്കുള്ള ചികിത്സാ സഹായത്തിനുള്ള അപേക്ഷാ ഫോറം" },
+  { id: 35, title: "PRAVASI RESIDENT CERTIFIC", format: "pdf", description: "പ്രവാസി തിരിച്ച വന്നതിന് ശേഷം നാട്ടിൽ സ്ഥിര താമസം ആണെന്ന് തെളിയിക്കുന്ന സർട്ടിഫിക്കറ്റ്" },
+  { id: 34, title: "PMNRPF FORM", format: "pdf", description: "പ്രധാനമന്ത്രിയുടെ ദുരിതാശ്വാസ നിധിയിൽ നിന്നും ചികിത്സ സഹായം ലഭിക്കുന്നതിന് എം.പി മുൻപാകെ സമർപ്പിക്കേണ്ട അപേക്ഷ ഫോം" },
+  { id: 33, title: "LEGAL HEIR CERTIFICATE AP", format: "pdf", description: "പിന്തുടർച്ചാവകാശ സർട്ടിഫിക്കറ്റ് ലഭിക്കുന്നതിന് വില്ലേജ് ഓഫീസിൽ നൽകേണ്ട അപേക്ഷ" },
+  { id: 32, title: "NON POSSESSION OF LAND", format: "pdf", description: "സർക്കാർ പദ്ധതിയിൽ നിന്നും ഭാവന നിർമാണ സഹായം ലഭിക്കുമ്പോൾ സ്വന്തമായി കൈവശ ഭൂമി ഇല്ല എന്ന സർട്ടിഫിക്കറ്റിന് വേണ്ടി വില്ലേജ് ഓഫിസിൽ സമർപ്പിക്കേണ്ട അപേക്ഷ" },
+  { id: 31, title: "PADANA MURI APPLICATION", format: "pdf", description: "പട്ടികജാതി വിഭാഗം വിദ്യാർത്ഥികൾക്ക് സംസ്ഥാന സർക്കാർ നിർമിച്ചു നൽകുന്ന പഠനമുറികൾക്ക് വേണ്ടിയുള്ള അപേക്ഷ ഫോറം" },
+  { id: 30, title: "MEDICAL CERTIFICATE FOR C", format: "pdf", description: "കണ്ടക്ടർ ലൈസൻസിനുള്ള അപേക്ഷയുടെ കൂടെ സമർപ്പിക്കേണ്ട മെഡിക്കൽ സർട്ടിഫിക്കറ്റ് ഫോർമാറ്റ്" },
+  { id: 29, title: "LIFE CERTIFICATE", format: "pdf", description: "ഒരു വ്യക്തി ജീവിച്ചിരിപ്പുണ്ട് എന്ന് സാക്ഷ്യപ്പെടുത്തുന്നതിനുള്ള സർട്ടിഫിക്കറ്റ്" },
+  { id: 27, title: "SAMOOHYA SURAKHSA KSHEMAN", format: "pdf", description: "സാമൂഹ്യ സുരക്ഷാ പെൻഷൻ മസ്റ്ററിങ് ഓൺലൈൻ ചെയ്യുന്നത് പരാജയപ്പെട്ടാൽ നൽകേണ്ട മാനുവൽ സർട്ടിഫിക്കറ്റ്" },
+  { id: 26, title: "MUSTERING FAILED CERTIFIC", format: "pdf", description: "പെൻഷൻ ഗുണഭോക്താവിന്റെ മസ്റ്ററിങ് ഫൈൽഡ് ആകുകയും സർട്ടിഫിക്കറ്റ് ലഭിക്കാതെ വരികയും ചെയുന്ന സാഹചര്യത്തിൽ നൽകേണ്ട സർട്ടിഫിക്കറ്റ്" },
+  { id: 25, title: "RC RENEWAL AFFIDAVIT", format: "pdf", description: "15 വർഷം കഴിഞ്ഞ വാഹനങ്ങളുടെ ആർ.സി പുതുക്കുന്നതിനുള്ള സത്യവാങ്മൂലം" },
+  { id: 24, title: "AYYANKALI SCHOLARSHIP", format: "pdf", description: "പട്ടികജാതി വികസന വകുപ്പ് നടപ്പിലാക്കുന്ന അയ്യങ്കാളി മെമ്മോറിയൽ ടാലൻ്റ് സെർച്ച് ആൻ്റ് ഡെവലപ്പ്മെന്റ് സ്കീമിലേക്ക് അപേക്ഷ ക്ഷണിച്ചു. 2025-26 വർഷം സർക്കാർ/എയ്‌ഡഡ് സ്‌കൂളുകളിൽ അഞ്ച്, എട്ട് ക്ലാസ്സുകളിൽ പഠിക്കുന്നവരും നാല്, ഏഴ് ക്ലാസ്സുകളിൽ എല്ലാ വിഷയങ്ങളിലും എ ഗ്രേഡ് ലഭിച്ചവരുമായ പട്ടികജാതി വിദ്യാർത്ഥികൾക്ക് അപേക്ഷിക്കാം" },
+  { id: 23, title: "IBMICHI BAVA SCHEME", format: "pdf", description: "ന്യൂനപക്ഷ മതവിഭാഗങ്ങളായ മുസ്ലിം, ക്രിസ്ത്യൻ, ബുദ്ധ, ജൈന, സിഖ്, പാഴ്സി എന്നിവയിൽ പെട്ട വിധവ/വിവാഹ ബന്ധം വേർപെടുത്തിയ/ഉപേക്ഷിക്കപ്പെട്ട സ്ത്രീകൾക്ക് ന്യൂനപക്ഷ ക്ഷേമ വകുപ്പ് നൽകുന്ന ഇമ്പിച്ചി ബാവ ഭവന പുനരുദ്ധാരണ പദ്ധതിയുടെ അപേക്ഷ ഫോം" },
+  { id: 22, title: "ASWASA KIRANAM LIFE CERTI", format: "pdf", description: "കേരള സാമൂഹ്യ സുരക്ഷാ മിഷൻ നടപ്പിലാക്കിവരുന്ന ആശ്വാസകിരണം പദ്ധതിയുടെ ധനസഹായം ലഭിച്ചുവരുന്ന ഗുണഭോക്താക്കൾക്ക് തുടർധനസഹായം ലഭിക്കുന്നതിനായി ഗുണഭോക്താക്കള്‍ (പരിചാരകർ) സമർപ്പിക്കേണ്ട ലൈഫ് സര്‍ട്ടിഫിക്കറ്റ്" },
+  { id: 21, title: "UIDAI STANDARD FORM", format: "pdf", description: "ആധാർ കാർഡിൽ അഡ്രസ്സ് ചേർക്കുന്നതിനോ, അഡ്രസ്സ് തിരുത്തുന്നതിനോ ഉള്ള രേഖയായി ഉപയോഗിക്കാവുന്ന UIDAI നൽകിയിട്ടുള്ള ഫോം" },
+  { id: 20, title: "EWS CERTIFICATE", format: "pdf", description: "സാമ്പത്തികമായി പിന്നോക്കം നിൽക്കുന്ന മുന്നോക്ക സമുദായങ്ങളിൽ പെട്ടവർക്ക് നൽകുന്ന സർട്ടിഫിക്കറ്റ് ആണ് ഇത്" },
+  { id: 19, title: "PLUS ONE DATA COLLECTION", format: "pdf", description: "പ്ലസ് വൺ പ്രവേശനത്തിന് വേണ്ടിയുള്ള ഡാറ്റ കളക്ഷൻ ഫോം" },
+  { id: 18, title: "PSC CORRECTION FORM", format: "pdf", description: "PSC പ്രൊഫൈലിൽ വന്നിട്ടുള്ള തെറ്റുകൾ തിരുത്തുന്നതിന് PSC ഓഫിസിൽ സമർപ്പിക്കേണ്ട അപേക്ഷ ഫോം" },
+  { id: 17, title: "LATE BIRTH AND DEATH REG", format: "pdf", description: "താമസിച്ചുള്ള ജനന-മരണ രജിസ്ട്രേഷനുകൾ സാധൂകരിക്കുന്നതിനായി ഗസറ്റഡ് ഓഫീസർ അറ്റസ്റ്റ് ചെയ്ത് സമർപ്പിക്കേണ്ട സത്യവാങ്മൂലം" },
+  { id: 16, title: "MARRIAGE DECLARATION FROM", format: "pdf", description: "വീടുകളിലും മറ്റും വച്ച് നടക്കുന്ന വിവാഹ ചടങ്ങുകൾ രജിസ്റ്റർ ചെയ്യുമ്പോൾ സപ്പോർട്ടിങ് ഡോക്യുമെന്റ് ആയി ആവശ്യമായി വരുന്ന ഫോം 2 മാതൃക" },
+  { id: 15, title: "SSLC DUPLICATE CERTIFICAT", format: "pdf", description: "SSLC സർട്ടിഫിക്കറ്റ് നഷ്ടപ്പെടുന്ന പക്ഷം ഡ്യൂപ്ലിക്കേറ്റിന് അപേക്ഷിക്കാനുള്ള അപേക്ഷ ഫോറം. SSLC പഠിച്ച് പരീക്ഷ എഴുതിയ സ്കൂളിലെ പ്രധാന അധ്യാപകന്റെ സാക്ഷ്യപത്രം കൂടി ഇതിൽ ലഭ്യമാണ്" },
+  { id: 14, title: "EXTRACT OF ADMISSION REGI", format: "pdf", description: "സ്‌കൂൾ അഡ്മിഷൻ എക്സ്ട്രാക്ട് പ്രിന്റ് ചെയ്ത് ലഭിക്കുന്നതിനുള്ള ഫോർമാറ്റ്. ഇത് മുദ്രപത്രത്തിൽ പ്രിന്റ് ചെയ്ത് ഉപയോഗിക്കേണ്ടതാണ്." },
+  { id: 13, title: "AGE CERTIFICATE FOR PERSO", format: "pdf", description: "പ്രായം തെളിയിക്കുന്നതിന് മറ്റ് രേഖകൾ ഇല്ലാത്ത വ്യക്തികൾക്ക് ചില അപേക്ഷകളുടെ കൂടെ പ്രായം തെളിയിക്കുന്ന രേഖയായി സമർപ്പിക്കാൻ പറ്റുന്ന മെഡിക്കൽ സർട്ടിഫിക്കറ്റ് ഫോം, രജിസ്‌ട്രേഡ് മെഡിക്കൽ പ്രാക്ടീഷണർ അറ്റസ്റ്റ് ചെയ്യേണ്ടതാണ്" },
+  { id: 12, title: "PCC DECLARATION FOR JOB", format: "pdf", description: "ജോലി ആവശ്യവുമായി ബന്ധപ്പെട്ട് പോലീസ് ക്ലിയറൻസ് സർട്ടിഫിക്കറ്റ് ലഭിക്കുന്നതിന് സമർപ്പിക്കേണ്ട അപേക്ഷ" },
+  { id: 11, title: "MEDICAL FITNESS CERTIFICA", format: "pdf", description: "വിവിധ ആവശ്യങ്ങൾക്കായുള്ള മെഡിക്കൽ ഫിറ്റ്നസ് സർട്ടിഫിക്കറ്റ് ഫോം. ഈ ഫോം ഒരു യോഗ്യതയുള്ള മെഡിക്കൽ പ്രാക്ടീഷണർ തന്നെ അറ്റസ്റ്റ് ചെയ്യേണ്ടതാണ്" },
+  { id: 10, title: "PRAVASI PENSION AFFIDAVIT", format: "pdf", description: "പ്രവ്സി ക്ഷേമനിധി പെൻഷന് അപേക്ഷിക്കുമ്പോൾ നോമിനി അല്ലെങ്കിൽ അവകാശി നൽകേണ്ട സത്യവാങ്മൂലം" },
+  { id: 9, title: "PASSPORT MARRIAGE AFFIDAV", format: "pdf", description: "കല്യാണ ശേഷം ഭാര്യയുടെ പാസ്സ്പോർട്ടിലെ പേരിന്റെ കൂടെ ഭർത്താവിന്റെ പേര് സർ നെയിം ആയി ചേർക്കുന്നതിനുള്ള സത്യവാങ്മൂലം" },
+  { id: 8, title: "PAN ANNEXURE A", format: "pdf", description: "പാൻകാർഡുമായി ബന്ധപ്പെട്ട സേവനങ്ങൾക്ക് തിരിച്ചറിയൽ രേഖയായി ഉപയോഗിക്കാവുന്ന ഫോം" },
+  { id: 7, title: "MEDICAL CERTIFICATE FORMA", format: "pdf", description: "ചികിത്സാ ധനസഹായത്തിന് വേണ്ടി ഹാജരാക്കേണ്ട മെഡിക്കൽ സർട്ടിഫിക്കറ്റ് ഫോർമാറ്റ്" },
+  { id: 6, title: "LOCATION SKETCH APPLICATI", format: "pdf", description: "വില്ലജ് ഓഫിസിൽ നിന്നും ലൊക്കേഷൻ സ്കെച്ച് ലഭിക്കുന്നതിനുള്ള അപേക്ഷ ഫോം" },
+  { id: 5, title: "NON CREAMY LAYER AFFIDAVI", format: "pdf", description: "നോൺ ക്രീമിലെയർ സർട്ടിഫിക്കറ്റിന് വേണ്ടി സമർപ്പിക്കേണ്ട സത്യവാങ്മൂലം" },
+  { id: 4, title: "One and the Same", format: "docx", description: "ഗസറ്റ് ഓഫീസർ അറ്റസ്റ്റ് ചെയ്ത് നൽകേണ്ട വൺ ആൻഡ് സെയിം സർട്ടിഫിക്കറ്റ് ഫോർമാറ്റ്" },
+  { id: 2, title: "INCOME AFFIDAVIT", format: "pdf", description: "വരുമാന സർട്ടിഫിക്കറ്റിന് വേണ്ടി വില്ലേജ് ഓഫീസർക്ക് മുൻപാകെ ഹാജരാക്കേണ്ട സത്യവാങ്മൂലം" },
+];
