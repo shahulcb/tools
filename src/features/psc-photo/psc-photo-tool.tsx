@@ -12,7 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getTool } from "@/config/tools";
 import { CropDialog } from "@/features/passport-photo-creator/crop-dialog";
 import { autoCrop } from "@/features/passport-photo-creator/auto-crop";
-import { autoFrame, coverFrame, panFraming, type Framing, type PhotoSize } from "@/features/passport-photo-creator/geometry";
+import { autoFrame, coverFrame, crownOf, keepInside, panFraming, placeHead, type Framing, type PhotoSize } from "@/features/passport-photo-creator/geometry";
 import { autoEnhance } from "@/features/passport-photo-creator/look";
 import { buildMask, cropCanvas, maskRegion, renderPhoto, TRANSPARENT } from "@/features/passport-photo-creator/render";
 import { applyAdjustments, NEUTRAL_ADJUSTMENTS } from "@/lib/image/adjust";
@@ -29,11 +29,14 @@ import { CUSTOM_ID, PSC_PRESETS, type SizeRule } from "./presets";
 import { Requirements, type Requirement } from "./requirements";
 import { cleanSignature, inkBounds, monthsBetween, parseDate } from "./signature";
 import { NO_ADJUST, usePsc, type Adjust } from "./store";
-import { drawStrip, stripHeight, toOutputSizes } from "./strip";
+import { drawStrip, toOutputSizes } from "./strip";
 
 /** Photos are composed at this multiple of the output size, then reduced, for smooth edges. */
 const SUPERSAMPLE = 4;
 const ENCODE_DELAY_MS = 250;
+/** From the commission's sample picture: the head is about a third of the height, and starts just below the top edge. */
+const HEAD_FRACTION = 0.34;
+const TOP_MARGIN = 0.03;
 
 function applyAdjust(base: Framing, adjust: Adjust): Framing {
   const zoomed = { ...base, scale: base.scale * adjust.zoom, rotation: base.rotation + (adjust.rotation * Math.PI) / 180 };
@@ -133,16 +136,34 @@ function PhotoPanel({ rule, nameAndDate }: { rule: SizeRule; nameAndDate: boolea
   const [busy, setBusy] = useState<string | null>(null);
   const [cropOpen, setCropOpen] = useState(false);
   const printed = useMemo(() => toOutputSizes(text), [text]);
-  const band = nameAndDate ? stripHeight(printed) : 0;
-  const areaHeight = Math.max(20, rule.height - band);
-  const size = useMemo<PhotoSize>(() => ({ widthMm: rule.width, heightMm: areaHeight, headMm: { min: areaHeight * 0.5, max: areaHeight * 0.6 } }), [rule.width, areaHeight]);
+  // The photo always fills the whole picture, the same with or without a name. The name box is drawn over its bottom edge.
+  // The head is sized and placed like the commission's sample picture: small, at the top, with the shoulders below.
+  const size = useMemo<PhotoSize>(
+    () => ({ widthMm: rule.width, heightMm: rule.height, headMm: { min: rule.height * HEAD_FRACTION, max: rule.height * HEAD_FRACTION } }),
+    [rule.width, rule.height],
+  );
 
   const framing = useMemo(() => {
     if (!photo.source) return null;
     const manual = photo.manual?.width === size.widthMm && photo.manual.height === size.heightMm ? photo.manual.framing : null;
-    const base = manual ?? (photo.face ? autoFrame(photo.face, size) : coverFrame(photo.source.width, photo.source.height, size));
+    // Head size and position follow the sample. When the picture ends too soon below the chin to fill the bottom,
+    // it is zoomed in just enough, with the head kept at the top, rather than slid down to leave a gap above.
+    let sample: Framing | null = null;
+    if (photo.face) {
+      const start = autoFrame(photo.face, size);
+      const room = Math.max(1, photo.source.height - crownOf(photo.face).y);
+      const fill = (size.heightMm * (1 - TOP_MARGIN)) / room;
+      const sized = { ...start, scale: Math.max(start.scale, fill) };
+      sample = keepInside(
+        placeHead(sized, photo.face, size, { x: rule.width / 2, y: rule.height * TOP_MARGIN }),
+        photo.source.width,
+        photo.source.height,
+        size,
+      );
+    }
+    const base = manual ?? sample ?? coverFrame(photo.source.width, photo.source.height, size);
     return applyAdjust(base, photo.adjust);
-  }, [photo.source, photo.face, photo.manual, photo.adjust, size]);
+  }, [photo.source, photo.face, photo.manual, photo.adjust, size, rule.width, rule.height]);
 
   const output = useMemo(() => {
     if (!photo.source || !framing) return null;
@@ -150,7 +171,7 @@ function PhotoPanel({ rule, nameAndDate }: { rule: SizeRule; nameAndDate: boolea
       source: photo.source,
       framing,
       size,
-      pixels: { width: rule.width * SUPERSAMPLE, height: areaHeight * SUPERSAMPLE },
+      pixels: { width: rule.width * SUPERSAMPLE, height: rule.height * SUPERSAMPLE },
       mask: photo.mask,
       background: "#ffffff",
       adjustments: NEUTRAL_ADJUSTMENTS,
@@ -171,15 +192,15 @@ function PhotoPanel({ rule, nameAndDate }: { rule: SizeRule; nameAndDate: boolea
     context.fillStyle = "#fff";
     context.fillRect(0, 0, rule.width, rule.height);
     context.imageSmoothingQuality = "high";
-    context.drawImage(shrink(area, rule.width * 2, areaHeight * 2), 0, 0, rule.width, areaHeight);
+    context.drawImage(shrink(area, rule.width * 2, rule.height * 2), 0, 0, rule.width, rule.height);
     if (look) {
-      const pixels = context.getImageData(0, 0, rule.width, areaHeight) as Raster;
+      const pixels = context.getImageData(0, 0, rule.width, rule.height) as Raster;
       const sharp = applyAdjustments(pixels, { ...NEUTRAL_ADJUSTMENTS, sharpen: look.adjustments.sharpen });
-      context.putImageData(new ImageData(new Uint8ClampedArray(sharp.data), rule.width, areaHeight), 0, 0);
+      context.putImageData(new ImageData(new Uint8ClampedArray(sharp.data), rule.width, rule.height), 0, 0);
     }
     if (nameAndDate) drawStrip(context, rule.width, rule.height, printed);
     return canvas;
-  }, [photo.source, photo.mask, photo.enhance, framing, size, rule.width, rule.height, areaHeight, nameAndDate, printed]);
+  }, [photo.source, photo.mask, photo.enhance, framing, size, rule.width, rule.height, nameAndDate, printed]);
 
   const encoded = useEncoded(output, rule.maxKb);
 

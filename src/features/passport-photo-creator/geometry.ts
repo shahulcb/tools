@@ -192,14 +192,31 @@ export function findCrown(face: FaceGeometry, map: PersonMap): Point | null {
   return { x: face.foreheadTop.x + up.x * furthest, y: face.foreheadTop.y + up.y * furthest };
 }
 
-/** Zooms and shifts a framing so the photo is filled by the picture, with no empty border. */
+/** Zooms and shifts a framing so the photo is filled by the picture, with no empty border, even when it is tilted. */
 export function keepInside(framing: Framing, imageWidth: number, imageHeight: number, size: PhotoSize): Framing {
-  const scale = Math.max(framing.scale, coverFrame(imageWidth, imageHeight, size).scale);
+  const cos = Math.abs(Math.cos(framing.rotation));
+  const sin = Math.abs(Math.sin(framing.rotation));
+  // The tilted photo frame must fit inside the picture, so it needs this much of the picture's width and height.
+  const needWidth = size.widthMm * cos + size.heightMm * sin;
+  const needHeight = size.widthMm * sin + size.heightMm * cos;
+  const scale = Math.max(framing.scale, needWidth / imageWidth, needHeight / imageHeight);
   const clamp = (value: number, half: number, length: number) => Math.min(length - half, Math.max(half, value));
   return {
     ...framing,
     scale,
-    cx: clamp(framing.cx, size.widthMm / scale / 2, imageWidth),
-    cy: clamp(framing.cy, size.heightMm / scale / 2, imageHeight),
+    cx: clamp(framing.cx, needWidth / scale / 2, imageWidth),
+    cy: clamp(framing.cy, needHeight / scale / 2, imageHeight),
   };
+}
+
+/** The middle of the face, where a face detector's box is centred: halfway from the forehead point to the chin. */
+export function faceCentre({ foreheadTop, chin }: FaceGeometry): Point {
+  return { x: (foreheadTop.x + chin.x) / 2, y: (foreheadTop.y + chin.y) / 2 };
+}
+
+/** Moves the picture so the face is centred sideways at `x` and the top of the head is `y` from the photo's top, both in mm. */
+export function placeHead(framing: Framing, face: FaceGeometry, size: PhotoSize, target: { x: number; y: number }): Framing {
+  const across = toPhoto(faceCentre(face), framing, size);
+  const crown = toPhoto(crownOf(face), framing, size);
+  return panFraming(framing, target.x - across.x, target.y - crown.y);
 }
